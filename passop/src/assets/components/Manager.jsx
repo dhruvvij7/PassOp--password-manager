@@ -12,7 +12,7 @@ const Manager = () => {
   const [passwordarray, setpasswordarray] = useState([]);
 
   const getpassword = async () => {
-    let req = await  fetch("http://localhost:3000/");
+    let req = await  fetch("https://passop-password-manager-bv5s.onrender.com/");
     let passwords = await req.json()
     setpasswordarray(passwords);
     console.log(passwords);
@@ -45,7 +45,7 @@ const Manager = () => {
       transition: Bounce,
     });
     setpasswordarray([...passwordarray, {...form, id:uuidv4()}]);
-    let res = await fetch("http://localhost:3000/", {
+    let res = await fetch("https://passop-password-manager-bv5s.onrender.com/", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -70,7 +70,7 @@ const Manager = () => {
     });
     console.log("deleting", id);
     setpasswordarray(passwordarray.filter(item => item.id!==id));
-     let res = await fetch("http://localhost:3000/", {
+     let res = await fetch("https://passop-password-manager-bv5s.onrender.com/", {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json"
